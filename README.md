@@ -1,6 +1,6 @@
 # <img src="artwork/kulula.png" width="40" align="left"> Kulula
 
-Your AI coding subscriptions, working together in one native Mac app. Use Claude Code, Codex, Google's Antigravity CLI, Grok Build and Apple's on-device model to write code, review pull requests and run recurring tasks — with one conversation history and controls over what agents can do.
+Your AI coding subscriptions, working together in one native Mac app. Use Claude Code, Codex, Google's Antigravity CLI, Grok Build, Cursor and Apple's on-device model to write code, review pull requests and run recurring tasks — with one conversation history and controls over what agents can do.
 
 **Bring your own subscriptions. Kulula adds no subscription of its own.** Connect the command line tools you already use and keep using your existing provider accounts.
 
@@ -17,7 +17,7 @@ Download the latest `.dmg` from [Releases](https://github.com/ricruss/kulula/rel
 - **Put recurring work on a schedule.** Run repository prompts on a timetable, inspect each run, and continue the result in chat.
 - **Work on separate changes in separate worktrees.** Give a conversation its own branch and checkout, with checks that keep actions on the intended branch.
 - **Let agents hand work to each other.** An agent can split a separate change into its own subthread, branch and pull request, and a subthread can send a report back to the thread that started it.
-- **Run a whole piece of work from one orchestrator thread.** Start an orchestrator run, let it split the work into child threads, watch their pull requests and checks, and merge them in order with your approval.
+- **Run a whole piece of work from one orchestrator thread.** Approve a plan, let the orchestrator split the work into child threads, watch their pull requests and checks, and merge them in order with your approval. It is your single point of contact for the children: their approvals, questions and plans go to it first, and only what it cannot settle comes to you.
 - **Plan before anything changes.** Ask the engine to draft a plan first, review it, and turn it into board cards.
 - **Keep tests and fixes moving.** Queue project tests and builds, get the result back in the thread, and use Auto Fix for bounded rounds of fixes, builds and tests.
 - **Plan work on a Kanban board.** Keep a workspace's tasks as cards in columns that move on their own as threads start, open pull requests and merge, and let columns run prompts when a card arrives.
@@ -27,13 +27,13 @@ Download the latest `.dmg` from [Releases](https://github.com/ricruss/kulula/rel
 
 ## Bring your own subscriptions
 
-Kulula uses your installed coding CLIs and their existing logins. If you already use Claude Code, Codex, Antigravity or Grok Build, you can bring those accounts into one app. Install and connect only the engines you want to use.
+Kulula uses your installed coding CLIs and their existing logins. If you already use Claude Code, Codex, Antigravity, Grok Build or Cursor, you can bring those accounts into one app. Install and connect only the engines you want to use.
 
 Provider plan limits and billing still apply; Kulula does not include model usage or add a subscription of its own. Apple's on-device model handles routing and short local turns. Grok Build can also use your xAI API key, and the optional model-based approval assessment uses your OpenAI API key; API usage is billed separately by the provider.
 
-## One window, five engines
+## One window, six engines
 
-Add a repository, start a thread, type. Kulula runs the command line tools you already have — `claude`, `codex`, `agy` and `grok` — as background processes and renders what they do in a single transcript: text, collapsible reasoning, tool calls with their output and exit code, and diffs per file. Apple's on-device model answers the short turns itself.
+Add a repository, start a thread, type. Kulula runs the command line tools you already have — `claude`, `codex`, `agy`, `grok` and `cursor-agent` — as background processes and renders what they do in a single transcript: text, collapsible reasoning, tool calls with their output and exit code, and diffs per file. Apple's on-device model answers the short turns itself.
 
 Threads sit in the sidebar under their repository, each showing which engine answered last, a spinner while a turn runs and a badge while something is waiting on you.
 
@@ -41,7 +41,7 @@ Threads sit in the sidebar under their repository, each showing which engine ans
 
 Every turn is routed on device: quick questions stay local, edits go to Claude Code, second opinions go to Codex. The route and the reason for it show above the composer, and one click sends the same turn elsewhere.
 
-To choose yourself, name the engine: `@claude`, `@codex`, `@agy`, `@grok` or `@local`. Add a model to pin it for the thread, as in `@claude:opus`.
+To choose yourself, name the engine: `@claude`, `@codex`, `@agy`, `@grok`, `@cursor` or `@local`. Add a model to pin it for the thread, as in `@claude:opus`.
 
 ## Approval cards
 
@@ -88,7 +88,7 @@ Shipping is one card: a commit message drafted on device, the push, and a reply 
 
 Open, Fixed, Dismissed and All filters each carry a count, and merged pull requests stay hidden until you ask for them.
 
-Merging is a confirmation, not a click-through. The dialog says how many open issues the pull request has, names a worktree that will be deleted, and flags fixes still in progress, failing or unfinished checks, drafts, requested changes and a branch that is behind its base. After a merge, pull requests stacked on the merged branch are retargeted, and the merged branch is kept until they have moved.
+Merging is a confirmation, not a click-through. The dialog says how many open issues the pull request has, names a worktree that will be deleted, and flags fixes still in progress, failing or unfinished checks, drafts, requested changes and a branch that is behind its base. It also warns when the pull request's base is not the default branch, and lists the branches it will delete and when. After the click the card shows the outcome and who answered, and an optional **Pull main afterwards** brings the default branch up to date. After a merge, pull requests stacked on the merged branch are retargeted, and the merged branch is kept until they have moved.
 
 ## Auto Fix
 
@@ -126,7 +126,7 @@ These commands update the CLI's user-level MCP configuration; Kulula checks the 
 
 <img src="artwork/kulula-kanban.webp" alt="Kulula" width="100%" align="center">
 
-The sidebar's Board tab opens a workspace's board without selecting a thread, and the Chat, Board and Orchestrator switcher above the conversation is always visible. The board shows a workspace's tasks as cards in columns. Choose **Turn On Board** to create the default columns, then add, edit, reorder and move cards by drag or from a menu (also available as VoiceOver actions). A card has a title and description, notes, subtasks and a history of recent changes. Filter cards, sort each column, and hide columns you do not need; hidden columns keep their cards and stay valid places to move a card, and an eye menu brings them back.
+The sidebar's Board tab opens a workspace's board without selecting a thread, and the Chat, Board and Orchestrator switcher above the conversation is always visible. The board shows a workspace's tasks as cards in columns. Choose **Turn On Board** to create the default columns, then add, edit, reorder and move cards by drag or from a menu (also available as VoiceOver actions). A card has a title and description, notes, subtasks and a history of recent changes, a **Discuss** button, and a shortened ID with a copy button; you can search by ID. Filter cards, sort each column, and hide columns you do not need; hidden columns keep their cards and stay valid places to move a card, and an eye menu brings them back.
 
 **Cards move with the work.** A thread started for a card moves it to In Progress, then In Review when its pull request opens, then Done when the pull request merges. Cards show a git status icon and the pull request number, and work an agent starts in a subthread gets a card too. A card is locked while a thread linked to it is running, so it cannot be edited or moved underneath that thread. Renaming or reordering a column does not change where those moves go.
 
@@ -182,9 +182,15 @@ A thread on the default branch cannot create a branch in its own checkout. It ca
 
 ## Orchestrator runs
 
-Start a run from the Orchestrator tab and the thread becomes an orchestrator. It splits the work into child threads, each with its own branch, worktree and pull request, and supervises them: it can see each child's state, pull request, checks and open findings, message an idle child or ask it for information, and stop the whole run in one click. A run summary shows progress and the usage across all of its threads. A message to a child never interrupts a turn that is running, and it is treated as data, never as an approval. How many children run at once is a per-project setting, and the rest wait in a queue.
+Start a run from the Orchestrator tab and the thread becomes an orchestrator. It drafts a plan first, and the run starts only when you approve it; you can approve or change the pending plan from the run view, which stays on the Orchestrator tab when a run starts. The orchestrator then splits the work into child threads, each with its own branch, worktree and pull request, and supervises them: it can see each child's state, pull request, checks and open findings, message an idle child or ask it for information, and stop the whole run in one click. It is told when a child's pull request is opened, updated or merged, and when you type to one of its children. A run summary shows progress and the usage across all of its threads. A message to a child never interrupts a turn that is running, and it is treated as data, never as an approval. How many children run at once is a per-project setting, and the rest wait in a queue.
 
-The orchestrator can order the run's pull requests and put an ordinary merge card in front of you. Only your click merges it. You can also approve **auto merge** for one run, on the run's card. It answers that run's merge cards only, is held in memory, and ends when you revoke it, stop the run, the run finishes, you change security level or you quit the app. Releases and board deletions are never answered this way.
+Children start at Auto or Approval Mode, and at Trust only if you pick it on the spawn card. A child's permission selector shows the level it actually runs at and will not go above its ceiling.
+
+**The orchestrator is the children's single point of contact.** A child's approval requests go first to Kulula's rules for exact, safe commands (a plain build or test, edits inside its own worktree, and add, commit and push of its own branch), then to the orchestrator, and only then to you. You set how far the orchestrator may go on the plan card, as Auto or as Trust, stated plainly. Merges, releases, history rewrites and anything outside the child's own branch always come to you. A child's questions and plans reach the orchestrator first as well. It answers a question only when it can quote your approved plan, the child's card or something you wrote; otherwise it passes the question to you with a recommended answer. Plans are still approved only by your click. The orchestrator can also judge a child's edits to its own pull request description, its comments and its replies to review comments, and it can start review and fix rounds on a child's pull request; each round starts only when you click its card.
+
+The orchestrator can order the run's pull requests and put an ordinary merge card in front of you. Only your click merges it. You can also approve **auto merge** for one run, on the plan card or the run view. It answers that run's merge cards only, covers children started later, and lasts until you revoke it, stop the run, the run finishes or you change security level. It and the approval ceiling survive quitting the app and are restored with a visible note. Releases and board deletions are never answered this way.
+
+A card appears in the transcript when a message between a parent and a child fails to send, with the error, the retries and the message text, and the orchestrator suggests an engine, model and effort for cards that have none.
 
 ## Planning mode
 
@@ -205,6 +211,10 @@ Each engine is told which Kulula tools it has when a session starts, so you can 
 | `child_status` | Orchestrator threads only: reads each child's state, pull request, checks, open findings and last report, and the run itself. Changes nothing. |
 | `message_child` | Orchestrator threads only: tells an idle direct child something, or asks it for information. The child answers with its own report. |
 | `merge_pull_request` | Orchestrator threads only: reads a pull request's merge facts and order, and puts a merge card in front of you. Only your click merges it, unless you approved auto merge for the run. |
+| `review_pull_request` | Orchestrator threads only: asks to start a review or fix round on a child's pull request. Each round starts only when you click its card, and nothing is posted to GitHub. |
+| `answer_approval` | Orchestrator threads only: allows, denies or escalates a child's approval request within the ceiling you set. A request it cannot settle comes to you. |
+| `answer_question` | Orchestrator threads only: answers a child's question when it can quote your plan, the child's card or something you wrote; otherwise the question goes to you. |
+| `thread_history` | Reads the agent's own thread's earlier turns on demand, with every call capped. Changes nothing. |
 
 Example prompts:
 
@@ -230,6 +240,12 @@ When a thread moves to another engine, the on-device model writes a short brief 
 
 Conversation history and approval grants are stored locally. Reopen Kulula to pick up your threads, with provider session resume where supported. Requests sent to a cloud engine are still processed by that provider.
 
+When an engine session has been idle long enough for its cache to expire, resuming it is expensive, so Kulula offers a choice before the next turn: hand over to a fresh session, or continue the old one. The usage line shows cache read and write tokens, and a thread that has gone cold shows an estimate of what resuming it will cost.
+
+## Transcript output
+
+Settings has a **Transcript Output** section for a quieter transcript. Hide tool calls, reads, writes, MCP calls, reasoning and generated prompts, and group consecutive tool calls into one expandable card. Anything still waiting on your approval, or refused, stays visible.
+
 ## Engine status
 
 The Status tab lists each engine, whether it is available, the plan usage it reports, and a warning when an installed tool has drifted from the version the build was tested against. Usage shows what you have remaining, with progress bars. Codex shows its weekly quota and refreshes on its own. Engines that report no plan quota show the tokens used by the last turn.
@@ -237,7 +253,7 @@ The Status tab lists each engine, whether it is available, the plan usage it rep
 ## Requirements
 
 - macOS 26 or later with Apple Intelligence enabled.
-- The `claude`, `codex`, `agy` and `grok` command line tools installed and logged in for the engines you want to use. Grok Build can also use an xAI API key saved in Settings.
+- The `claude`, `codex`, `agy`, `grok` and `cursor-agent` command line tools installed and logged in for the engines you want to use. Grok Build can also use an xAI API key saved in Settings.
 - Git and the GitHub CLI (`gh`) installed and available on your `PATH`.
 
 Kulula runs on the plans you already have and adds no subscription of its own. Antigravity needs a one-time approval hook, which Settings installs for you.
