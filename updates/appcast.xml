@@ -6,6 +6,40 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Acqui Agents</title>
         <item>
+            <title>0.29.0</title>
+            <pubDate>Mon, 30 Nov 2026 12:16:42 +1000</pubDate>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>0.29.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## The orchestrator as your single point of contact, Cursor, and a quieter transcript
+
+- Cursor: the Cursor CLI can now be used as an engine, alongside Claude Code, Codex and Antigravity.
+- An orchestrator run starts only after you approve its plan. You can approve or change the pending plan from the run view, which stays on the Orchestrator tab when a run starts. The prompt Kulula generates for the orchestrator shows in green in the transcript.
+- A child's approval requests go first to Kulula's rules for exact, safe commands (a plain build or test, edits inside its own worktree, and add, commit and push of its own branch), then to the orchestrator, and only then to you. You set how far the orchestrator may go on the plan card (Auto, or Trust, stated plainly). Merges, releases, history rewrites and anything outside the child's own branch always come to you.
+- A child's questions and plans go to the orchestrator first. It answers a question only when it can quote your approved plan, the child's card or something you wrote; otherwise it passes the question to you with a recommended answer. Plans are still approved only by your click.
+- The orchestrator is told when you type to one of its children, and when a child's pull request is opened, updated or merged. It can judge a child's edits to its own pull request description, comments and replies to review comments, and start review and fix rounds on a child's pull request. Each review or fix round starts only when you click its card.
+- Children an orchestrator starts run at Auto or Approval Mode, and at Trust only if you pick it on the spawn card. A child's permission selector shows the level it actually runs at and refuses a level above its ceiling.
+- Auto merge approval and the approval ceiling now last until you revoke them, stop the run, or the run finishes, and they survive quitting the app (a restored approval is labelled). Auto merge still ends when you change security level. In 0.28.0 quitting the app ended them.
+- The merge card shows the outcome and who answered, lists the branches it will delete and when, warns when the pull request's base is not the default branch, and offers an optional "Pull main afterwards".
+- A card appears in the transcript when a message between a parent and a child fails to send, showing the error, the retries and the message text.
+- The orchestrator suggests an engine, model and effort for cards that have none, and uses fewer tokens.
+- Quiet mode: Transcript Output in Settings hides tool calls, reads, writes, MCP calls, reasoning and generated prompts, and can group consecutive tool calls into one expandable card.
+- The usage line shows cache read and write tokens, and a thread that has gone cold shows an estimate of what resuming it will cost.
+- Resuming an engine session that has been idle a long time offers a choice: hand over to a fresh session, or continue the old one.
+- Agents can read their own thread's earlier turns on demand, and filter board cards by release.
+- Board cards have a Discuss button, a shortened ID with a copy button, and can be searched by ID. The divider between Fix and Fix with in the review panel is gone.
+
+## Fixes
+
+- Auto Resolve now closes review threads in Auto Fix rounds when Trust Mode forces the push.
+- Merging is no longer blocked by turns running in unrelated threads, plan-mode turns, or the orchestrator that is doing the merge.
+- Antigravity: Kulula's tools no longer stop answering after Antigravity's approval hook connects.
+- Deleting a worktree from Branch Management shows its approval in Branch Management, not in whichever thread is open.
+]]></description>
+            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.29.0/Kulula-0.29.0.dmg" length="15621219" type="application/octet-stream" sparkle:edSignature="4/KbNwFAk0PunlOsf9K2UcLOPX3CraWwHvt/6KLxqMCmDG7LhYXeC7dFQkumOwLRhGiO/0d2VljM7753t64pBQ=="/>
+        </item>
+        <item>
             <title>0.28.0</title>
             <pubDate>Thu, 26 Nov 2026 09:07:42 +1000</pubDate>
             <sparkle:version>29</sparkle:version>
@@ -64,35 +98,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.27.0/Kulula-0.27.0.dmg" length="13162191" type="application/octet-stream" sparkle:edSignature="bEjIjx0LvuA1miOczGU1l4HzyTBxuW4y17yKnmNrv3xn/Irs7E3jib0W2NnCR8qkOS5CyPCQJpKZ4NcKzZ3WDQ=="/>
         </item>
-        <item>
-            <title>0.26.0</title>
-            <pubDate>Thu, 19 Nov 2026 12:21:53 +1000</pubDate>
-            <sparkle:version>27</sparkle:version>
-            <sparkle:shortVersionString>0.26.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Board releases and tags
-
-Cards can now belong to a release version. Create versions, assign a card to one from its detail view, and filter the board by one or several releases, including cards with no release. Released versions are grouped apart in the menus and can be hidden. Tags can be defined, assigned to cards, filtered on and colored. The board remembers your filters for each workspace.
-
-- Threads started for a worktree get a board card automatically.
-- A card's model shows as an icon on the card, and the thread's board column shows as a live pill instead of in its title.
-- Clicking a card selects its linked thread and shows the transcript. The board has new Open Issues and Fixing columns.
-- Every column's prompt now starts a thread bound to its card.
-
-## Fixes
-
-- Reading the board, or using the search and skill tools, no longer makes a planning thread move its card to In Progress.
-- Subthread instructions that an agent writes now show in green like the ones you write.
-- The Review panel shows Auto Fix status and Stop only for the thread that owns the run, so another thread's fix no longer looks like it is blocking yours.
-- Queued builds and tests now run in the order the agent asked for them, and finished test runs no longer freeze the app while they are processed.
-- The panel keeps its width after you close and reopen it.
-]]></description>
-            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.26.0/Kulula-0.26.0.dmg" length="12792326" type="application/octet-stream" sparkle:edSignature="DNxLIdrbSolO/n/3ygSLUu2opwA2P1jbS2iclYQQloF3lWkPSKsto6PHO5BYZujNLouUN6Sf7SRTmRIH5tD/CA=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: WIKw91imqTXBw9T2RJTK7YYJNW7+y6P4Wbuz857MBGZzIeV+e1esvBn0yrxiubKcTTorRS/MEfkojt2BRlu3BQ==
-length: 8001
+edSignature: ikJEkzdKRZBz8HGNUJ7+nxhPrFQlx7oqJuV8gKKhGF4dgD1JBYgE35FXKRNChNLtYdg7zdCmc4A2d2Ndq9/qAQ==
+length: 10271
 -->
