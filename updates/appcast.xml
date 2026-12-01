@@ -6,6 +6,35 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Acqui Agents</title>
         <item>
+            <title>0.30.0</title>
+            <pubDate>Tue, 01 Dec 2026 20:15:31 +1000</pubDate>
+            <sparkle:version>31</sparkle:version>
+            <sparkle:shortVersionString>0.30.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## A faster, calmer app, and a larger Settings window
+
+- Opening a thread no longer freezes the app: its transcript loads in the background, and the sidebar sorts its threads more cheaply.
+- Kulula waits for events instead of checking again and again in the background for build and test queues, schedules, the orchestrator view and thread lifecycle changes, so it does less work while idle.
+- Settings is a larger window with a sidebar: Model Configuration, Look and Feel, Grants and Security, and Acknowledgements.
+- Cursor models now have an effort selector. Cursor sessions can be resumed and handed over, Cursor has its own idle timeout in Settings (5 minutes by default), and it can be used for adversarial review.
+- The Inspector shows last-turn token counts for the Anthropic API and Google engines.
+- Merge progress and status stay with their pull request when you select another thread, and a merge you started carries on if you do.
+- Auto Fix runs for a pull request show in every thread that displays that pull request.
+- A subthread you started yourself can be raised to Trust Mode. Children an orchestrator starts stay capped.
+- "Auto-create Cards for Worktree Threads" moved from the sidebar into the project's settings.
+- Protected branch names can contain commas.
+- Long branch names in the branch picker stay on one line, are shortened in the middle, and show the full name when you hover.
+- The board column badge in the thread list uses inverted colours.
+- When an agent asks for a build and a test on the same worktree, the build runs first.
+
+## Fixes
+
+- The Gemini API engine keeps the thread's effort, web search mode, parent thread, board setting and role when a thread opens.
+]]></description>
+            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.30.0/Kulula-0.30.0.dmg" length="15671563" type="application/octet-stream" sparkle:edSignature="0P3athsoyjOGiuyXu9aUtiEmyG9qSBHOid9P8vh6EERL18Q4XkAyxSK3rg2JL3OrzasffbXArT95np3KJ4jqAg=="/>
+        </item>
+        <item>
             <title>0.29.0</title>
             <pubDate>Mon, 30 Nov 2026 12:16:42 +1000</pubDate>
             <sparkle:version>30</sparkle:version>
@@ -70,37 +99,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.28.0/Kulula-0.28.0.dmg" length="14553115" type="application/octet-stream" sparkle:edSignature="ahb/LshBYWY57WPbJNTLb4MDcIAjSD6B07B3u9hUGKC+0n69tNSGwlr9kIlFKOolPUWfmtyBbNi/WmdIwB9KBA=="/>
         </item>
-        <item>
-            <title>0.27.0</title>
-            <pubDate>Sat, 21 Nov 2026 09:36:38 +1000</pubDate>
-            <sparkle:version>28</sparkle:version>
-            <sparkle:shortVersionString>0.27.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Project settings, card prerequisites and Auto Resolve
-
-- Each project now has its own settings for a working branch, whether to pull it after a merge, protected branches and delete protection. An agent can propose settings it finds in your project, and you approve them on a card.
-- Cards can have prerequisites. A card will not start work until the cards it depends on are finished.
-- Auto Resolve marks findings as resolved once a fix has been pushed. It needs Auto Push to be on.
-- Board cards are created automatically for subthread work, and are locked while a linked thread is running so they cannot be edited or moved underneath it.
-- Marking a release as released moves its cards to Done, and released cards count as finished in prerequisites and release note drafts.
-- A project instruction review can be run on demand.
-- The model's reasoning shows as an expanded card in the transcript, like a tool call.
-- Starting a new thread switches the view back to the transcript.
-- Fenced code blocks in the transcript wrap instead of scrolling sideways.
-
-## Fixes
-
-- Fix no longer refuses with a fork mismatch after you rebase a pull request.
-- Cards created in a column now run that column's prompt.
-- Fix rounds follow your project's own rules for where findings and backlog items are filed.
-- Each answer now appears under its own question.
-]]></description>
-            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.27.0/Kulula-0.27.0.dmg" length="13162191" type="application/octet-stream" sparkle:edSignature="bEjIjx0LvuA1miOczGU1l4HzyTBxuW4y17yKnmNrv3xn/Irs7E3jib0W2NnCR8qkOS5CyPCQJpKZ4NcKzZ3WDQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: ikJEkzdKRZBz8HGNUJ7+nxhPrFQlx7oqJuV8gKKhGF4dgD1JBYgE35FXKRNChNLtYdg7zdCmc4A2d2Ndq9/qAQ==
-length: 10271
+edSignature: EyFLeSgpadwPyoUApzDjxkVxqvJqsLpQrn5kSNzXmoEB4CQfqPlEAG8l8Hy1RkapuxYmWHfMUO2rkC5IA7QZDA==
+length: 10622
 -->
