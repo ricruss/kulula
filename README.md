@@ -132,7 +132,7 @@ The sidebar's Board tab opens a workspace's board without selecting a thread, an
 
 **Prerequisites.** A card can depend on other cards, and work on it does not start until they are finished.
 
-**Releases and tags.** Group cards into release versions, assign a card to one from its detail view, and filter the board by one or several releases or by cards with none. Released versions are grouped apart in the menus and can be hidden. Marking a release as released moves its cards to Done, and released cards count as finished for prerequisites and release note drafts. Tags can be defined, assigned to cards, filtered on and colored, and the board remembers your filters for each workspace. A thread started in a worktree gets its card automatically.
+**Releases and tags.** Group cards into release versions, assign a card to one from its detail view, and filter the board by one or several releases or by cards with none. Released versions are grouped apart in the menus and can be hidden. Marking a release as released moves its cards to Done, and released cards count as finished for prerequisites and release note drafts. Tags can be defined, assigned to cards, filtered on and colored, and the board remembers your filters for each workspace. A thread started in a worktree gets its card automatically, which you can turn off in the project's settings.
 
 **Columns can run prompts.** Give a column a prompt and an agent, and each card that arrives there, whether you dragged it or Kulula moved it, starts a new thread with that prompt and the card as context. A column or a task can also have its own model, and a task can work in its own worktree. Prompts run through the usual approval cards at your current security level.
 
@@ -146,7 +146,7 @@ The Actions tab keeps your saved prompts in one place. Save a prompt you use oft
 
 ## Model defaults
 
-Settings has multi-level model and effort selectors, so you can set a default model and effort for each kind of action. The transcript, review, fix and resolve actions each keep their own choice, and changing one does not change the others.
+Settings opens in a larger window with a sidebar of sections: Model Configuration, Look and Feel, Grants and Security, and Acknowledgements. It has multi-level model and effort selectors, so you can set a default model and effort for each kind of action. The transcript, review, fix and resolve actions each keep their own choice, and changing one does not change the others.
 
 ## Scheduled tasks
 
@@ -168,7 +168,7 @@ Start the current conversation in a new worktree to give it an isolated branch a
 
 ## Project settings
 
-Each project has its own settings for the branch work happens on, whether Kulula pulls it after a merge, which branches are protected, and whether branch deletion is blocked altogether. An agent can propose settings it finds in your project, such as build and test commands, and nothing changes until you approve the proposal on a card.
+Each project has its own settings for the branch work happens on, whether Kulula pulls it after a merge, which branches are protected (names may contain commas), whether a thread started in a worktree gets a board card automatically, and whether branch deletion is blocked altogether. An agent can propose settings it finds in your project, such as build and test commands, and nothing changes until you approve the proposal on a card.
 
 ## Agents that hand work to each other
 
