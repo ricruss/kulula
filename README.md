@@ -206,7 +206,10 @@ Each engine is told which Kulula tools it has when a session starts, so you can 
 | `run_tests` | Runs the project's tests, or just the ones it names, through the shared test queue and returns the result to the thread. |
 | `run_build` | Runs the project's build through the same queue. |
 | `start_worktree` | On a thread with no branch yet, asks to move that same thread onto a new branch in its own worktree, without starting a child thread. You can decline. |
+| `read_workflow` | Loads Kulula's guide for splitting work into separate branches and pull requests, only when the agent needs it. Changes nothing. |
 | `board` | Reads the board and creates, edits and moves cards, adds notes and subtasks, and asks you to delete a card. Available once the board is on. |
+| `schedule` | Reads the workspace's schedules and their runs. Creating, changing, enabling, running now and deleting a schedule are each a request you answer with a click; nothing changes until you do. |
+| `propose_project_settings` | Proposes project settings it found, such as build and test commands or the working branch, with the evidence for each. Nothing changes until you approve the proposal on its card. |
 | `report_to_parent` | Subthreads only, on any engine: sends a short message to the thread that started them. |
 | `child_status` | Orchestrator threads only: reads each child's state, pull request, checks, open findings and last report, and the run itself. Changes nothing. |
 | `message_child` | Orchestrator threads only: tells an idle direct child something, or asks it for information. The child answers with its own report. |
