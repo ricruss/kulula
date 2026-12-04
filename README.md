@@ -47,7 +47,7 @@ To choose yourself, name the engine: `@claude`, `@codex`, `@agy`, `@grok`, `@cur
 
 Nothing is written, run, committed or posted without a decision, and the app makes that decision itself rather than handing the question to the engine. By default it is yours: a card shows what was actually asked for, the command and its arguments, the paths it touches, the diff it wants to apply, and you allow it, allow it for the session, allow it from now on, or deny it. The security level below sets how many of those cards you see.
 
-A standing grant covers the program and the paths it reaches rather than the text you approved, so approving one command does not let a differently spelled one through. Commands that provably only read need no approval. Grants stay listed and revocable in Settings.
+A standing grant covers the program and the paths it reaches rather than the text you approved, so approving one command does not let a differently spelled one through. Commands that provably only read need no approval. A grant can also cover one specific MCP tool, which allows every call to that tool and nothing else on its server. Grants stay listed and revocable in Settings.
 
 When an engine wants to ask you something rather than ask permission, that arrives as its own card and waits for a real answer.
 
@@ -88,7 +88,7 @@ Shipping is one card: a commit message drafted on device, the push, and a reply 
 
 Open, Fixed, Dismissed and All filters each carry a count, and merged pull requests stay hidden until you ask for them.
 
-Merging is a confirmation, not a click-through. The dialog says how many open issues the pull request has, names a worktree that will be deleted, and flags fixes still in progress, failing or unfinished checks, drafts, requested changes and a branch that is behind its base. It also warns when the pull request's base is not the default branch, and lists the branches it will delete and when. After the click the card shows the outcome and who answered, and an optional **Pull main afterwards** brings the default branch up to date. After a merge, pull requests stacked on the merged branch are retargeted, and the merged branch is kept until they have moved.
+Merging is a confirmation, not a click-through. The dialog says how many open issues the pull request has, names a worktree that will be deleted, and flags fixes still in progress, failing or unfinished checks, drafts, requested changes and a branch that is behind its base. It also warns when the pull request's base is not the default branch, and lists the branches it will delete and when. After the click the card shows step-by-step progress at once, including a build that is being stopped, then the outcome and who answered, and an optional **Pull main afterwards** brings the default branch up to date. After a merge, pull requests stacked on the merged branch are retargeted, and the merged branch is kept until they have moved.
 
 ## Auto Fix
 
@@ -164,7 +164,7 @@ Schedules run locally while Kulula is open and your Mac is awake. Missed occurre
 
 The Inspector's Branches tab brings local and remote branches together with their worktrees. Search and filter the inventory, see matching pull requests and whether a checkout has local changes, and refresh the view as work progresses.
 
-Start the current conversation in a new worktree to give it an isolated branch and checkout, or start a subthread in a new branch or an existing worktree. Existing threads and their work are left in place. Before deleting a branch or removing a worktree, Kulula previews what will be affected and checks for active threads and uncommitted changes; it will not discard local work as part of cleanup. Deleting the last thread attached to a worktree offers to delete the worktree too.
+Start the current conversation in a new worktree to give it an isolated branch and checkout, or start a subthread in a new branch or an existing worktree. Existing threads and their work are left in place. New threads start without a root: a thread gets a worktree only when you or an agent deliberately creates or attaches one, never just because it shares a branch name. A thread that is not on a branch yet can create one in place with `git switch -c`. If a turn is refused because a thread has no repository or root, the composer shows a button that fixes it: choose the repository, check out the thread's branch, or open it in a worktree. Before deleting a branch or removing a worktree, Kulula previews what will be affected and checks for active threads and uncommitted changes; it will not discard local work as part of cleanup. Deleting the last thread attached to a worktree offers to delete the worktree too.
 
 ## Project settings
 
@@ -182,7 +182,7 @@ A thread on the default branch cannot create a branch in its own checkout. It ca
 
 ## Orchestrator runs
 
-Start a run from the Orchestrator tab and the thread becomes an orchestrator. It drafts a plan first, and the run starts only when you approve it; you can approve or change the pending plan from the run view, which stays on the Orchestrator tab when a run starts. The orchestrator then splits the work into child threads, each with its own branch, worktree and pull request, and supervises them: it can see each child's state, pull request, checks and open findings, message an idle child or ask it for information, and stop the whole run in one click. It is told when a child's pull request is opened, updated or merged, and when you type to one of its children. A run summary shows progress and the usage across all of its threads. A message to a child never interrupts a turn that is running, and it is treated as data, never as an approval. How many children run at once is a per-project setting, and the rest wait in a queue.
+Start a run from the Orchestrator tab and the thread becomes an orchestrator. It drafts a plan first, and the run starts only when you approve it; you can approve or change the pending plan from the run view, which stays on the Orchestrator tab when a run starts. The orchestrator then splits the work into child threads, each with its own branch, worktree and pull request, and supervises them: it can see each child's state, pull request, checks and open findings, message an idle child or ask it for information, and stop the whole run in one click. Once all of a run's work has ended, the orchestrator drops out of the Chat list; **Continue in Chat** in the run view brings it back. It is told when a child's pull request is opened, updated or merged, and when you type to one of its children. A run summary shows progress and the usage across all of its threads. A message to a child never interrupts a turn that is running, and it is treated as data, never as an approval. How many children run at once is a per-project setting, and the rest wait in a queue.
 
 Children start at Auto or Approval Mode, and at Trust only if you pick it on the spawn card. A child's permission selector shows the level it actually runs at and will not go above its ceiling.
 
