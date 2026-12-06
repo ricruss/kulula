@@ -146,7 +146,7 @@ The Actions tab keeps your saved prompts in one place. Save a prompt you use oft
 
 ## Model defaults
 
-Settings opens in a larger window with a sidebar of sections: Model Configuration, Look and Feel, Grants and Security, and Acknowledgements. It has multi-level model and effort selectors, so you can set a default model and effort for each kind of action. The transcript, review, fix and resolve actions each keep their own choice, and changing one does not change the others.
+Settings opens in a larger window with a sidebar of sections: Model Configuration, Look and Feel, Grants and Security, and Acknowledgements, which lists each third-party project separately with its own licence. It has multi-level model and effort selectors, so you can set a default model and effort for each kind of action. The transcript, review, fix and resolve actions each keep their own choice, and changing one does not change the others.
 
 ## Scheduled tasks
 
@@ -168,7 +168,7 @@ Start the current conversation in a new worktree to give it an isolated branch a
 
 ## Project settings
 
-Each project has its own settings for the branch work happens on, whether Kulula pulls it after a merge, which branches are protected (names may contain commas), whether a thread started in a worktree gets a board card automatically, and whether branch deletion is blocked altogether. An agent can propose settings it finds in your project, such as build and test commands, and nothing changes until you approve the proposal on a card.
+Each project has its own settings for the branch work happens on, whether Kulula pulls it after a merge, which branches are protected (names may contain commas), whether a thread started in a worktree gets a board card automatically, and whether branch deletion is blocked altogether. When a project has a working branch, agents are told to open pull requests against it rather than assuming the repository default; work stacked on another feature branch still uses that branch as its base. An agent can propose settings it finds in your project, such as build and test commands, and nothing changes until you approve the proposal on a card.
 
 ## Agents that hand work to each other
 
@@ -191,6 +191,10 @@ Children start at Auto or Approval Mode, and at Trust only if you pick it on the
 The orchestrator can order the run's pull requests and put an ordinary merge card in front of you. Only your click merges it. You can also approve **auto merge** for one run, on the plan card or the run view. It answers that run's merge cards only, covers children started later, and lasts until you revoke it, stop the run, the run finishes or you change security level. It and the approval ceiling survive quitting the app and are restored with a visible note. Releases and board deletions are never answered this way.
 
 A card appears in the transcript when a message between a parent and a child fails to send, with the error, the retries and the message text, and the orchestrator suggests an engine, model and effort for cards that have none.
+
+## Remote management
+
+Settings has a Remote Management section that runs a private tunnel for you, so the ChatGPT desktop and mobile apps can manage Kulula on your running Mac. You pair each client and approve every connection; pairings expire and can be revoked. A paired client can list projects, boards, threads, schedules and orchestrators, read and message threads, edit the board, start an orchestrator in plan mode, and answer pending approvals, questions and plans. Answers from the client and from the Mac go to the same card, and the first one wins. Pairing never grants standing permissions or turns on auto merge, and deleting board cards or schedules still takes your click on the Mac.
 
 ## Planning mode
 
