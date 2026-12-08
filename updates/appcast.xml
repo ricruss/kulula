@@ -6,6 +6,40 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Acqui Agents</title>
         <item>
+            <title>0.33.0</title>
+            <pubDate>Wed, 09 Dec 2026 00:19:18 +1000</pubDate>
+            <sparkle:version>34</sparkle:version>
+            <sparkle:shortVersionString>0.33.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## Context compaction
+
+- You can now compact a long conversation yourself with a Compact button, and Kulula can compact it automatically once it grows past a limit you set. It uses each engine's own summarising, so it works for the engines that offer it, and only when the thread is idle and waiting on nothing from you.
+
+## Engines and models
+
+- An orchestrator can now ask for a specific engine, model and effort when it starts a subthread, and the spawn card shows what was requested.
+- Kulula now checks each engine's installed command-line tool against a minimum version and tells you when it is too old to use. Grok shows a warning when its installed version differs from the one Kulula was tested with.
+- Grok Build now supports choosing a reasoning effort.
+- Cursor now appears in the Xcode MCP settings.
+- The list of available models is refreshed for new and retired models across providers, and requests to the API providers no longer send parameters those providers have deprecated.
+- When Claude Code fails to start a headless turn, or your Claude login has expired, Kulula now shows that in the thread instead of leaving it silent.
+- Antigravity threads pick up its newer auto mode switch and model list.
+- The plan card now offers only engines that can answer it.
+
+## Review
+
+- Adversarial review findings are kept for each round, shown in a readable form, and can be posted to the pull request.
+
+## Remote control and help
+
+- A paired remote client can now answer an escalated child approval and a review round, using the same card you see on the Mac. The first answer wins.
+- ChatGPT now shows decision buttons for approvals and questions it can answer.
+- Agents can now ask Kulula for help on how its own features work, including remote setup, through a built-in help tool.
+]]></description>
+            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.33.0/Kulula-0.33.0.dmg" length="16500723" type="application/octet-stream" sparkle:edSignature="NYiRxibCxLzDbaOBp9d3gQ6XOJYhnCATYjNq43aPVHPJq1iI0SUMVy8uHmTka3v8f2FDHB+kWpUpHA5KJsHsAg=="/>
+        </item>
+        <item>
             <title>0.32.0</title>
             <pubDate>Mon, 07 Dec 2026 08:46:50 +1000</pubDate>
             <sparkle:version>33</sparkle:version>
@@ -52,38 +86,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.31.0/Kulula-0.31.0.dmg" length="15616889" type="application/octet-stream" sparkle:edSignature="UPEeuTAu+fciV8DuJz4p8Z//4RuRIZH4ysAsCYsR2v1eL7yb1tmpXanQSewtb4R1PalJOYDTDWzsdLjuaiLQAQ=="/>
         </item>
-        <item>
-            <title>0.30.0</title>
-            <pubDate>Tue, 01 Dec 2026 20:15:31 +1000</pubDate>
-            <sparkle:version>31</sparkle:version>
-            <sparkle:shortVersionString>0.30.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## A faster, calmer app, and a larger Settings window
-
-- Opening a thread no longer freezes the app: its transcript loads in the background, and the sidebar sorts its threads more cheaply.
-- Kulula waits for events instead of checking again and again in the background for build and test queues, schedules, the orchestrator view and thread lifecycle changes, so it does less work while idle.
-- Settings is a larger window with a sidebar: Model Configuration, Look and Feel, Grants and Security, and Acknowledgements.
-- Cursor models now have an effort selector. Cursor sessions can be resumed and handed over, Cursor has its own idle timeout in Settings (5 minutes by default), and it can be used for adversarial review.
-- The Inspector shows last-turn token counts for the Anthropic API and Google engines.
-- Merge progress and status stay with their pull request when you select another thread, and a merge you started carries on if you do.
-- Auto Fix runs for a pull request show in every thread that displays that pull request.
-- A subthread you started yourself can be raised to Trust Mode. Children an orchestrator starts stay capped.
-- "Auto-create Cards for Worktree Threads" moved from the sidebar into the project's settings.
-- Protected branch names can contain commas.
-- Long branch names in the branch picker stay on one line, are shortened in the middle, and show the full name when you hover.
-- The board column badge in the thread list uses inverted colours.
-- When an agent asks for a build and a test on the same worktree, the build runs first.
-
-## Fixes
-
-- The Gemini API engine keeps the thread's effort, web search mode, parent thread, board setting and role when a thread opens.
-]]></description>
-            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.30.0/Kulula-0.30.0.dmg" length="15671563" type="application/octet-stream" sparkle:edSignature="0P3athsoyjOGiuyXu9aUtiEmyG9qSBHOid9P8vh6EERL18Q4XkAyxSK3rg2JL3OrzasffbXArT95np3KJ4jqAg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: M78lbDFjgJ91tt+6vkv+Kd52bpM+Agyff4OCXbEBM2kezUkQKXBS4LQ9+bnsidMPiZ5x9iTAFKIFGdXhdtK0CQ==
-length: 7714
+edSignature: 6NSAmdtTBB8X3JxXCeXWlnIOkdpB/U5e8Zh7LhIHWObRJ8V2Do8baq+0B2jZi52pS+Rr42k8bC1V72RVU7ZmDw==
+length: 7805
 -->
