@@ -86,6 +86,8 @@ Per finding: fix it with an engine, ask Codex for a second opinion, reply only, 
 
 Shipping is one card: a commit message drafted on device, the push, and a reply on each finding. Approve, edit or skip each line, and the exact `git` and `gh` commands are shown before anything runs. A shipped fix resolves its review thread, so GitHub stays the record of what is still open and a thread someone reopens brings its findings back. Asking for a fresh review is the last step.
 
+Adversarial review findings are kept for each round, readable in the Review tab and ready to post to the pull request.
+
 Open, Fixed, Dismissed and All filters each carry a count, and merged pull requests stay hidden until you ask for them.
 
 Merging is a confirmation, not a click-through. The dialog says how many open issues the pull request has, names a worktree that will be deleted, and flags fixes still in progress, failing or unfinished checks, drafts, requested changes and a branch that is behind its base. It also warns when the pull request's base is not the default branch, and lists the branches it will delete and when. After the click the card shows step-by-step progress at once, including a build that is being stopped, then the outcome and who answered, and an optional **Pull main afterwards** brings the default branch up to date. After a merge, pull requests stacked on the merged branch are retargeted, and the merged branch is kept until they have moved.
@@ -194,7 +196,11 @@ A card appears in the transcript when a message between a parent and a child fai
 
 ## Remote management
 
-Settings has a Remote Management section that runs a private tunnel for you, so the ChatGPT desktop and mobile apps can manage Kulula on your running Mac. You pair each client and approve every connection; pairings expire and can be revoked. A paired client can list projects, boards, threads, schedules and orchestrators, read and message threads, edit the board, start an orchestrator in plan mode, and answer pending approvals, questions and plans. Answers from the client and from the Mac go to the same card, and the first one wins. Pairing never grants standing permissions or turns on auto merge, and deleting board cards or schedules still takes your click on the Mac.
+Settings has a Remote Management section that runs a private tunnel for you, so the ChatGPT desktop and mobile apps can manage Kulula on your running Mac. You pair each client and approve every connection; pairings expire and can be revoked. A paired client can list projects, boards, threads, schedules and orchestrators, read and message threads, edit the board, start an orchestrator in plan mode, and answer pending approvals, questions and plans, including approvals a child escalated and review rounds an orchestrator proposed. Answers from the client and from the Mac go to the same card, and the first one wins. Pairing never grants standing permissions or turns on auto merge, and deleting board cards or schedules still takes your click on the Mac.
+
+## Compaction
+
+A long conversation can be compacted with the Compact button, or automatically once it passes a limit you set in Settings. Kulula starts the engine's own summarising, so it is offered only for engines that have one, and only when the thread is idle and waiting on nothing from you.
 
 ## Planning mode
 
@@ -206,7 +212,7 @@ Each engine is told which Kulula tools it has when a session starts, so you can 
 
 | Tool | What it does |
 |---|---|
-| `spawn_subthread` | Asks you to start a new thread on a new branch in its own worktree, from a brief the agent writes. You can edit the brief or decline. |
+| `spawn_subthread` | Asks you to start a new thread on a new branch in its own worktree, from a brief the agent writes. The agent can ask for a particular engine, model and effort, and the card shows what it asked for. You can edit the brief or decline. |
 | `run_tests` | Runs the project's tests, or just the ones it names, through the shared test queue and returns the result to the thread. |
 | `run_build` | Runs the project's build through the same queue. |
 | `start_worktree` | On a thread with no branch yet, asks to move that same thread onto a new branch in its own worktree, without starting a child thread. You can decline. |
@@ -255,7 +261,7 @@ Settings has a **Transcript Output** section for a quieter transcript. Hide tool
 
 ## Engine status
 
-The Status tab lists each engine, whether it is available, the plan usage it reports, and a warning when an installed tool has drifted from the version the build was tested against. Usage shows what you have remaining, with progress bars. Codex shows its weekly quota and refreshes on its own. Engines that report no plan quota show the tokens used by the last turn.
+The Status tab lists each engine, whether it is available, the plan usage it reports, a warning when an installed tool has drifted from the version the build was tested against, and a message when an engine's tool is older than the minimum Kulula supports. Usage shows what you have remaining, with progress bars. Codex shows its weekly quota and refreshes on its own. Engines that report no plan quota show the tokens used by the last turn.
 
 ## Requirements
 
