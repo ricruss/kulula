@@ -6,6 +6,41 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Acqui Agents</title>
         <item>
+            <title>0.34.0</title>
+            <pubDate>Wed, 16 Dec 2026 23:55:32 +1000</pubDate>
+            <sparkle:version>35</sparkle:version>
+            <sparkle:shortVersionString>0.34.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## Threads and composer
+
+- You can now queue follow-up messages while a thread is running, interrupt a turn when needed, and manage queued messages between parent and child threads.
+- The composer now includes code-aware spell checking that checks prose without flagging code identifiers.
+- Deleting a thread now checks for uncommitted changes or unmerged branches before removing it, and merge confirmation includes basic merge protection checks.
+- The thread list now shows a ready-to-merge indicator when a thread's pull request is ready.
+- Starting a discussion from a board card now prefills the card reference in the composer.
+
+## Subthreads, branches, and engines
+
+- You can now start a subthread from an existing remote or local branch using a refreshed GitHub branch picker.
+- The new-worktree sheet now defaults to your project's configured working branch.
+- Regular subthreads inherit their parent's security level, and you can raise a child thread's security level when needed.
+- Cursor sessions now connect to Kulula's built-in MCP tools.
+- The new-subthread sheet layout has been refined so the mode picker fits cleanly and the brief editor has a comfortable height.
+
+## Review and fix
+
+- Project Settings now include defaults for the Fix panel, and Fix and Auto Fix offer a merge-style stepper.
+
+## Fixes
+
+- ChatGPT tunnel clients are now stopped cleanly when Kulula quits, and any orphaned tunnel clients are cleaned up on launch.
+- Merging a child thread's pull request when its parent is on the working branch now updates the project checkout and removes the worktree cleanly.
+- Worktree cleanup no longer reads wholly-ignored folders.
+]]></description>
+            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.34.0/Kulula-0.34.0.dmg" length="16866701" type="application/octet-stream" sparkle:edSignature="0Ihq3nMTytjVyYIsBHr6it8xPDgCfyd0ROzrhswabzxKesX/W2oVRtfn4HCbqrbPGpwPiQUEKuOy/l7ObP8/BA=="/>
+        </item>
+        <item>
             <title>0.33.0</title>
             <pubDate>Wed, 09 Dec 2026 00:19:18 +1000</pubDate>
             <sparkle:version>34</sparkle:version>
@@ -58,37 +93,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.32.0/Kulula-0.32.0.dmg" length="16268389" type="application/octet-stream" sparkle:edSignature="vURE6mQKaYSNWRCUmvHJybppkFoM3D3f2Uut7uflp66Ns6PJnrM2pASK8baM92OrKl0MFsqMZkSiUu3zMUYFAg=="/>
         </item>
-        <item>
-            <title>0.31.0</title>
-            <pubDate>Fri, 04 Dec 2026 19:14:51 +1000</pubDate>
-            <sparkle:version>32</sparkle:version>
-            <sparkle:shortVersionString>0.31.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Threads that no longer depend on a worktree, and a clearer merge
-
-- New threads start without a root. A thread no longer picks up a worktree another thread made just because it shares a branch name; it gets a root only when you or an agent deliberately creates or attaches one. If a recorded root has gone missing, the thread works in its checkout and says so instead of refusing the turn. Existing threads keep the root they were using.
-- A thread that isn't on a branch yet can create one in place with `git switch -c`. Its engine session carries over, and the next turn is told the branch changed.
-- When a turn is refused because a thread has no repository or no root, the composer now shows the refusal next to a button that fixes it: choose the repository, check out the thread's branch, or open it in a worktree. A branch that exists only on your machine is accepted without being pushed first.
-- The merge card shows a step-by-step progress display, which appears as soon as you click Merge. A build that is stopping shows as its own merge step.
-- The review panel remembers which sections are expanded for each thread.
-- Grants can cover a specific MCP tool, so "Always allow" works for one tool without opening up the whole server.
-- The action menu has a "New Thread" option, and an option to start the thread in a worktree.
-- Finished orchestrator threads are hidden from the Chat list once all their work has ended. A new "Continue in Chat" button in the run view brings the orchestrator back.
-- Engine logos in the sidebar and transcript are larger.
-- An agent can no longer create an In Progress card unless it is bound to a thread.
-
-## Fixes
-
-- `git merge` with a built-in strategy such as `-s ours` is no longer treated as moving the checkout, so it is no longer refused in threads bound to a branch.
-- Answered question cards and completed refusal cards no longer show action buttons.
-- Antigravity threads can use the board even when the engine drops the board tool from its tool list.
-]]></description>
-            <enclosure url="https://github.com/ricruss/kulula/releases/download/v0.31.0/Kulula-0.31.0.dmg" length="15616889" type="application/octet-stream" sparkle:edSignature="UPEeuTAu+fciV8DuJz4p8Z//4RuRIZH4ysAsCYsR2v1eL7yb1tmpXanQSewtb4R1PalJOYDTDWzsdLjuaiLQAQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 6NSAmdtTBB8X3JxXCeXWlnIOkdpB/U5e8Zh7LhIHWObRJ8V2Do8baq+0B2jZi52pS+Rr42k8bC1V72RVU7ZmDw==
-length: 7805
+edSignature: e/1L1zmtYZ+C0Jf3DxIH7K3pk0VmZKQlPiXNbVxuNonEMy6uXaJg2JCihrwo9F6TM63W1oIgHGURfJ4vtFxMBg==
+length: 7451
 -->
